@@ -10,18 +10,18 @@ export function Hero() {
       <div className="max-w-[820px] mx-auto text-center flex flex-col items-center gap-5 sm:gap-6">
         <Badge
           variant="outline"
-          className="border-stone/60 text-xs sm:text-sm font-mono text-driftwood py-1 px-3.5 bg-bone inline-flex items-center gap-1.5 rounded"
+          className="border-stone/60 text-xs sm:text-sm font-sans text-driftwood py-1 px-3.5 bg-bone inline-flex items-center gap-1.5 rounded"
         >
           <Sparkle size={14} className="text-ember" weight="fill" />
           Moderasi komentar YouTube
         </Badge>
 
         <h1 className="text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight text-ink leading-[1.15] sm:leading-[1.12]">
-          Bersihkan spam promosi judi di komentar channel YouTube Anda.
+          Deteksi dan bersihkan komentar spam judi di channel YouTube Anda.
         </h1>
 
         <p className="text-sm sm:text-base md:text-lg text-driftwood leading-relaxed max-w-[56ch]">
-          Komentra membaca variasi leetspeak dan tautan bot scam, lalu menghapusnya langsung melalui YouTube Data API.
+          Komentra memeriksa variasi teks leetspeak dan tautan bot scam, lalu menghapus komentar terpilih lewat YouTube Data API.
         </p>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto pt-2">

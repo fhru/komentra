@@ -1,3 +1,5 @@
+import { classifyBatch, normalizeLexical } from "@/lib/svm-classifier";
+
 export interface CommentItem {
   id: string;
   text: string;
@@ -8,11 +10,9 @@ export interface SinglePrediction {
   text: string;
   normalized_text: string;
   is_gambling: boolean;
-  confidence: floatNumber;
+  confidence: number;
   label: number;
 }
-
-type floatNumber = number;
 
 export interface PredictionResponse {
   model_used: string;
@@ -29,59 +29,31 @@ export const SAMPLE_PRESETS: Array<{
   text: string;
 }> = [
   {
-    label: "Bot Promosi Telegram",
+    label: "Kamuflase Font Unicode",
     category: "gambling",
-    text: "M0D4L 25RB B!S4 WD R4TUSAN JUT4 L!NK T3L3GRAM D! B!O G4N",
+    text: "Gue kira Ani bakal biasa aja, eh 𝐊𝐨𝐢𝐒𝐋𝐎𝐓🌈 kasih yang spesial!",
   },
   {
-    label: "Spam Pola Slot",
+    label: "Sisipan Spam di Komentar",
     category: "gambling",
-    text: "P0L4 G4C0R P4R4H H4R! !N! M4XW!N T3RUS BUKT!K4N S3ND!R! D! W-W-W . G4C0R777 . N3T",
+    text: "Penjelasannya sederhana tapi mudah dimengerti. Semoga channel ini terus berkembang pesat. 𝗛 0 𝗞 I 𝟳 𝟳 𝟳",
   },
   {
-    label: "Pertanyaan Teknis",
+    label: "Apresiasi Video Nyata",
     category: "normal",
-    text: "Bang, tutorial bagian setup environment di menit 04:20 bisa diperjelas lagi nggak ya? Makasih!",
+    text: "Woww, jadi tahu banyak hal setelah nonton ini. Bener2 seruu bangett",
   },
   {
-    label: "Komentar Diskusi",
+    label: "Umpan Balik Penonton",
     category: "normal",
-    text: "Kualitas audio dan visual makin mantap bang, penjelasannya runtut dan gampang dipahami pemula.",
+    text: "bikin mikir ulang, makasih insightnya",
   },
 ];
 
-// Lightweight client-side normalizer for instant fallback preview
+// Tier 2 Lexical Normalizer export for client preview
 export function simulateNormalizer(text: string): string {
-  let cleaned = text.toLowerCase();
-  
-  // Leetspeak dictionary replacement
-  const replacements: Record<string, string> = {
-    "0": "o",
-    "1": "i",
-    "3": "e",
-    "4": "a",
-    "5": "s",
-    "7": "t",
-    "8": "b",
-    "!": "i",
-    "@": "a",
-  };
-
-  cleaned = cleaned.replace(/[0134578!@]/g, (match) => replacements[match] || match);
-  
-  // Specific gambling terms expansion
-  cleaned = cleaned
-    .replace(/\bwd\b/g, "withdraw")
-    .replace(/\bdepo\b/g, "deposit")
-    .replace(/\bmaxwin\b/g, "kemenangan maksimal")
-    .replace(/\brb\b/g, "000")
-    .replace(/\bg4c0r\b/g, "gacor");
-
-  // Remove excessive whitespace
-  return cleaned.replace(/\s+/g, " ").trim();
+  return normalizeLexical(text);
 }
-
-const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 export async function predictComments(
   comments: CommentItem[]
@@ -92,10 +64,10 @@ export async function predictComments(
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 3500);
 
-    const res = await fetch(`${BACKEND_URL}/api/v1/predict`, {
+    const res = await fetch("/api/predict", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ model: "svm", comments }),
+      body: JSON.stringify({ comments }),
       signal: controller.signal,
     });
 
@@ -105,36 +77,29 @@ export async function predictComments(
       return (await res.json()) as PredictionResponse;
     }
   } catch {
-    // Graceful fallback to client simulation if backend is unavailable
+    // Graceful fallback to client in-memory SVM inference if offline or API unreachable
   }
 
-  // Simulated fallback response
+  // Fallback to pure client in-memory SVM classification
   const elapsed = performance.now() - startTime;
-  const simulatedLatency = 1.38;
-
-  const predictions: SinglePrediction[] = comments.map((item) => {
-    const norm = simulateNormalizer(item.text);
-    const gamblingKeywords = ["judi", "slot", "withdraw", "deposit", "gacor", "maxwin", "ratusan juta", "telegram", "bio", "link", "modal"];
-    const isGambling = gamblingKeywords.some((kw) => norm.includes(kw));
-
-    return {
-      id: item.id,
-      text: item.text,
-      normalized_text: norm,
-      is_gambling: isGambling,
-      confidence: isGambling ? 0.986 : 0.978,
-      label: isGambling ? 1 : 0,
-    };
-  });
-
-  const flagged = predictions.filter((p) => p.is_gambling).length;
+  const batchResults = classifyBatch(comments);
+  const flagged = batchResults.filter((p) => p.is_gambling).length;
 
   return {
     model_used: "Deteksi Otomatis Komentra",
     total_comments: comments.length,
     flagged_count: flagged,
-    latency_ms: Number((simulatedLatency + elapsed * 0.05).toFixed(2)),
-    latency_per_comment_ms: Number((simulatedLatency / comments.length).toFixed(2)),
-    predictions,
+    latency_ms: Number(elapsed.toFixed(2)),
+    latency_per_comment_ms: Number(
+      (elapsed / (comments.length || 1)).toFixed(2)
+    ),
+    predictions: batchResults.map((item) => ({
+      id: item.id,
+      text: item.text,
+      normalized_text: item.normalized_text,
+      is_gambling: item.is_gambling,
+      confidence: item.confidence,
+      label: item.label,
+    })),
   };
 }

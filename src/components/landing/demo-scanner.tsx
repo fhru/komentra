@@ -16,12 +16,12 @@ export function DemoScanner() {
   const [result, setResult] = useState<SinglePrediction>({
     id: "sample-init",
     text: SAMPLE_PRESETS[0].text,
-    normalized_text: "modal 25000 bisa withdraw ratusan juta link telegram di bio gan",
+    normalized_text: "saya kira ani akan biasa aja, eh koislot kasih yang spesial!",
     is_gambling: true,
-    confidence: 0.994,
+    confidence: 0.999,
     label: 1,
   });
-  const [latency, setLatency] = useState<number>(1.38);
+  const [latency, setLatency] = useState<number>(42.8);
 
   const handleScan = async (textToScan: string = inputText) => {
     if (!textToScan.trim()) return;
@@ -56,20 +56,20 @@ export function DemoScanner() {
             Uji coba deteksi komentar
           </h2>
           <p className="text-sm sm:text-base text-driftwood max-w-[65ch] leading-relaxed">
-            Pilih contoh komentar di bawah atau masukkan teks sendiri untuk menguji akurasi model dan normalisasi leetspeak.
+            Pilih contoh komentar dari dataset pengujian atau masukkan teks sendiri untuk memeriksa hasil klasifikasi.
           </p>
         </div>
 
         <Card className="bg-bone border border-stone/50 shadow-sm p-4 sm:p-6 md:p-8 flex flex-col gap-5 sm:gap-6">
-          {/* Controls Header: Single Model Status & Latency */}
+          {/* Controls Header: Detection Status & Scope */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-4 border-b border-stone/30">
             <div className="flex items-center gap-2 text-xs sm:text-sm font-sans text-ink">
               <span className="size-2 rounded-full bg-forest"></span>
-              <span className="font-medium">Deteksi Otomatis Aktif</span>
+              <span className="font-medium">Model deteksi aktif</span>
             </div>
 
             <div className="flex items-center gap-2 text-xs sm:text-sm font-sans text-ash">
-              <span>Kecepatan: ~1.4 ms/komentar</span>
+              <span>Klasifikasi biner: promosi judi vs komentar normal</span>
             </div>
           </div>
 

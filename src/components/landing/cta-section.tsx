@@ -11,15 +11,15 @@ export function CTASection() {
           <div className="flex flex-col gap-3.5 max-w-[660px]">
             <div className="flex items-center gap-2 text-ink">
               <ShieldCheck size={22} weight="fill" />
-              <span className="text-xs sm:text-sm font-mono text-driftwood">Proteksi komentar channel</span>
+              <span className="text-xs sm:text-sm font-sans text-driftwood">Moderasi channel</span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-normal tracking-tight text-ink leading-tight">
-              Bersihkan kolom komentar channel Anda sekarang.
+              Mulai moderasi komentar channel Anda.
             </h2>
 
             <p className="text-sm sm:text-base text-driftwood leading-relaxed max-w-[58ch]">
-              Hubungkan channel YouTube Anda untuk memindai komentar bot dan menghapusnya secara otomatis.
+              Hubungkan channel YouTube Anda untuk memeriksa komentar dan menghapus spam dengan satu konfirmasi.
             </p>
           </div>
 

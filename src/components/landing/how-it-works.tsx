@@ -1,35 +1,35 @@
 "use client";
 
 import { IdentificationCard, MagnifyingGlass, TrashSimple } from "@phosphor-icons/react";
-import { Card } from "@/components/ui/card";
 
 export function HowItWorks() {
   const steps = [
     {
-      title: "Connect YouTube Channel",
-      desc: "Login dengan akun Google channel Anda untuk memberi izin moderasi komentar lewat YouTube Data API.",
+      num: "01",
+      title: "Hubungkan Channel YouTube",
+      desc: "Masuk dengan akun Google untuk memberi izin moderasi komentar lewat YouTube Data API resmi.",
       icon: IdentificationCard,
-      meta: "Google OAuth 2.0",
     },
     {
-      title: "AI Comment Scanning",
-      desc: "Sistem menormalkan variasi leetspeak dan memindai setiap komentar baru pada video yang Anda pilih.",
+      num: "02",
+      title: "Pemeriksaan Komentar Otomatis",
+      desc: "Sistem memulihkan variasi ejaan leetspeak dan memindai komentar video untuk mendeteksi promosi judi.",
       icon: MagnifyingGlass,
-      meta: "Deteksi Otomatis",
     },
     {
-      title: "Quarantine & 1-Click Clean",
-      desc: "Periksa daftar komentar yang terindikasi spam judi, lalu hapus atau blokir akun bot dengan satu konfirmasi.",
+      num: "03",
+      title: "Pembersihan Massal Terarah",
+      desc: "Periksa daftar komentar yang terdeteksi di antrean karantina, lalu hapus atau blokir akun bot dengan satu konfirmasi.",
       icon: TrashSimple,
-      meta: "Batch Action",
     },
   ];
 
   return (
     <section id="workflow" className="w-full py-10 sm:py-16">
-      <div className="max-w-[1300px] mx-auto px-4 sm:px-6 flex flex-col gap-8 sm:gap-10">
+      <div className="max-w-[1300px] mx-auto px-4 sm:px-6 flex flex-col gap-8 sm:gap-12">
+        {/* Section Header */}
         <div className="flex flex-col gap-2.5 max-w-[680px]">
-          <h2 className="text-2xl sm:text-4xl font-normal tracking-tight text-ink">
+          <h2 className="text-2xl sm:text-4xl font-normal tracking-tight text-ink leading-tight">
             Tiga langkah ringkas mengamankan channel Anda.
           </h2>
           <p className="text-sm sm:text-base text-driftwood leading-relaxed max-w-[62ch]">
@@ -37,33 +37,33 @@ export function HowItWorks() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        {/* Minimalist Segmented Container with 1px Hairline Dividers */}
+        <div className="bg-bone border border-stone/60 rounded overflow-hidden shadow-xs grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-stone/50">
           {steps.map((step) => {
             const Icon = step.icon;
             return (
-              <Card
+              <div
                 key={step.title}
-                className="bg-parchment border border-stone/50 p-5 sm:p-7 flex flex-col justify-between gap-5 sm:gap-6 shadow-xs"
+                className="p-7 sm:p-9 flex flex-col justify-between gap-8 hover:bg-parchment/25 transition-colors group"
               >
-                <div className="flex flex-col gap-3.5">
-                  <div className="flex items-center justify-between">
-                    <div className="size-9 rounded bg-bone border border-stone/50 flex items-center justify-center text-ink">
-                      <Icon size={19} />
-                    </div>
-                    <span className="text-xs font-mono text-ash border border-stone/50 px-2.5 py-0.5 rounded">
-                      {step.meta}
-                    </span>
-                  </div>
+                {/* Top Row: Raw Minimalist Icon on Left, Quiet Numeral on Right */}
+                <div className="flex items-center justify-between">
+                  <Icon size={22} className="text-ink group-hover:text-ember transition-colors" />
+                  <span className="font-mono text-xs text-ash tracking-widest font-medium">
+                    {step.num}
+                  </span>
+                </div>
 
-                  <h3 className="text-lg font-medium text-ink pt-1">
+                {/* Bottom Row: Title & Clear Paragraph */}
+                <div className="flex flex-col gap-2">
+                  <h3 className="text-lg sm:text-xl font-medium text-ink leading-snug">
                     {step.title}
                   </h3>
-
                   <p className="text-sm text-driftwood leading-relaxed">
                     {step.desc}
                   </p>
                 </div>
-              </Card>
+              </div>
             );
           })}
         </div>
