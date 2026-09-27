@@ -1,5 +1,3 @@
-import { classifyBatch, normalizeLexical } from "@/lib/svm-classifier";
-
 export interface CommentItem {
   id: string;
   text: string;
@@ -50,56 +48,18 @@ export const SAMPLE_PRESETS: Array<{
   },
 ];
 
-// Tier 2 Lexical Normalizer export for client preview
-export function simulateNormalizer(text: string): string {
-  return normalizeLexical(text);
-}
-
 export async function predictComments(
   comments: CommentItem[]
 ): Promise<PredictionResponse> {
-  const startTime = performance.now();
+  const res = await fetch("/api/predict", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ comments }),
+  });
 
-  try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 3500);
-
-    const res = await fetch("/api/predict", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ comments }),
-      signal: controller.signal,
-    });
-
-    clearTimeout(timeoutId);
-
-    if (res.ok) {
-      return (await res.json()) as PredictionResponse;
-    }
-  } catch {
-    // Graceful fallback to client in-memory SVM inference if offline or API unreachable
+  if (!res.ok) {
+    throw new Error("Gagal menghubungi layanan deteksi komentar");
   }
 
-  // Fallback to pure client in-memory SVM classification
-  const elapsed = performance.now() - startTime;
-  const batchResults = classifyBatch(comments);
-  const flagged = batchResults.filter((p) => p.is_gambling).length;
-
-  return {
-    model_used: "Deteksi Otomatis Komentra",
-    total_comments: comments.length,
-    flagged_count: flagged,
-    latency_ms: Number(elapsed.toFixed(2)),
-    latency_per_comment_ms: Number(
-      (elapsed / (comments.length || 1)).toFixed(2)
-    ),
-    predictions: batchResults.map((item) => ({
-      id: item.id,
-      text: item.text,
-      normalized_text: item.normalized_text,
-      is_gambling: item.is_gambling,
-      confidence: item.confidence,
-      label: item.label,
-    })),
-  };
+  return (await res.json()) as PredictionResponse;
 }

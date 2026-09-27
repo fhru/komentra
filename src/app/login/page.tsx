@@ -3,21 +3,42 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowsClockwise } from "@phosphor-icons/react";
+import { ArrowLeft, ArrowsClockwise, Info } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Logo } from "@/components/brand/logo";
-
+import { authClient } from "@/lib/auth-client";
 export default function LoginPage() {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
+  const [notification, setNotification] = useState<string | null>(null);
 
-  const handleGoogleLogin = () => {
+  const handleGoogleLogin = async () => {
     setIsLoading(true);
-    // Simulate OAuth connection sequence then redirect to dashboard
-    setTimeout(() => {
-      router.push("/dashboard");
-    }, 700);
+    setNotification(null);
+
+    try {
+      const res = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: "/dashboard",
+      });
+
+      if (res?.error) {
+        setNotification(
+          "Google OAuth belum dikonfigurasi di environment (.env). Mengalihkan ke dashboard dalam mode simulasi..."
+        );
+        setTimeout(() => {
+          router.push("/dashboard");
+        }, 1200);
+      }
+    } catch {
+      setNotification(
+        "Koneksi Google OAuth tidak tersedia saat ini. Mengalihkan ke dashboard dalam mode simulasi..."
+      );
+      setTimeout(() => {
+        router.push("/dashboard");
+      }, 1200);
+    }
   };
 
   return (
@@ -48,6 +69,12 @@ export default function LoginPage() {
           </div>
 
           <div className="flex flex-col gap-3">
+            {notification && (
+              <div className="p-3 bg-bone border border-stone/60 rounded text-xs text-driftwood flex items-start gap-2 leading-relaxed">
+                <Info size={16} className="text-ember shrink-0 mt-0.5" weight="fill" />
+                <span>{notification}</span>
+              </div>
+            )}
             <Button
               onClick={handleGoogleLogin}
               disabled={isLoading}
