@@ -21,8 +21,8 @@ export function Navbar() {
           <a href="#demo" className="hover:text-ink transition-colors">
             Demo
           </a>
-          <a href="#models" className="hover:text-ink transition-colors">
-            Model
+          <a href="#features" className="hover:text-ink transition-colors">
+            Fitur
           </a>
           <a href="#workflow" className="hover:text-ink transition-colors">
             Workflow
@@ -79,11 +79,11 @@ export function Navbar() {
               Demo
             </a>
             <a
-              href="#models"
+              href="#features"
               onClick={() => setIsMobileMenuOpen(false)}
               className="py-1 hover:text-ink transition-colors font-medium"
             >
-              Model
+              Fitur
             </a>
             <a
               href="#workflow"

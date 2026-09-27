@@ -13,9 +13,9 @@ export function HowItWorks() {
     },
     {
       title: "AI Comment Scanning",
-      desc: "Model menormalkan variasi leetspeak dan memindai setiap komentar baru pada video yang Anda pilih.",
+      desc: "Sistem menormalkan variasi leetspeak dan memindai setiap komentar baru pada video yang Anda pilih.",
       icon: MagnifyingGlass,
-      meta: "SVM / IndoBERT",
+      meta: "Deteksi Otomatis",
     },
     {
       title: "Quarantine & 1-Click Clean",

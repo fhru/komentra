@@ -35,7 +35,7 @@ export function InspectHeader({ video }: { video: VideoItem }) {
               height={180}
               className="w-full h-full object-cover"
             />
-            <span className="absolute bottom-1.5 right-1.5 bg-ink/85 text-parchment font-mono text-xs px-2 py-0.5 rounded backdrop-blur-xs">
+            <span className="absolute bottom-1.5 right-1.5 bg-black/80 text-white font-mono text-xs px-2 py-0.5 rounded backdrop-blur-xs">
               {video.duration}
             </span>
           </div>

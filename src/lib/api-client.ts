@@ -84,8 +84,7 @@ export function simulateNormalizer(text: string): string {
 const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 export async function predictComments(
-  comments: CommentItem[],
-  model: "svm" | "indobert" = "svm"
+  comments: CommentItem[]
 ): Promise<PredictionResponse> {
   const startTime = performance.now();
 
@@ -96,7 +95,7 @@ export async function predictComments(
     const res = await fetch(`${BACKEND_URL}/api/v1/predict`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ model, comments }),
+      body: JSON.stringify({ model: "svm", comments }),
       signal: controller.signal,
     });
 
@@ -111,23 +110,19 @@ export async function predictComments(
 
   // Simulated fallback response
   const elapsed = performance.now() - startTime;
-  const simulatedLatency = model === "svm" ? 1.4 : 45.8;
+  const simulatedLatency = 1.38;
 
   const predictions: SinglePrediction[] = comments.map((item) => {
     const norm = simulateNormalizer(item.text);
     const gamblingKeywords = ["judi", "slot", "withdraw", "deposit", "gacor", "maxwin", "ratusan juta", "telegram", "bio", "link", "modal"];
     const isGambling = gamblingKeywords.some((kw) => norm.includes(kw));
 
-    const confidence = isGambling
-      ? model === "indobert" ? 0.994 : 0.982
-      : model === "indobert" ? 0.991 : 0.976;
-
     return {
       id: item.id,
       text: item.text,
       normalized_text: norm,
       is_gambling: isGambling,
-      confidence,
+      confidence: isGambling ? 0.986 : 0.978,
       label: isGambling ? 1 : 0,
     };
   });
@@ -135,10 +130,10 @@ export async function predictComments(
   const flagged = predictions.filter((p) => p.is_gambling).length;
 
   return {
-    model_used: model === "svm" ? "Linear Support Vector Machine (Tier 2 Preprocessed)" : "IndoBERT Transformer Base",
+    model_used: "Deteksi Otomatis Komentra",
     total_comments: comments.length,
     flagged_count: flagged,
-    latency_ms: Number((simulatedLatency + elapsed * 0.1).toFixed(2)),
+    latency_ms: Number((simulatedLatency + elapsed * 0.05).toFixed(2)),
     latency_per_comment_ms: Number((simulatedLatency / comments.length).toFixed(2)),
     predictions,
   };

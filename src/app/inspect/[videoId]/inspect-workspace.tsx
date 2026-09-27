@@ -12,7 +12,6 @@ interface InspectWorkspaceProps {
 }
 
 export function InspectWorkspace({ initialVideo, initialComments }: InspectWorkspaceProps) {
-  const [model, setModel] = useState<"svm" | "indobert">("svm");
   const [isScanning, setIsScanning] = useState(false);
   const [latencyMs, setLatencyMs] = useState(1.38);
 
@@ -23,19 +22,13 @@ export function InspectWorkspace({ initialVideo, initialComments }: InspectWorks
     initialComments.filter((c) => !c.isGambling).length
   );
 
-  const handleModelChange = (newModel: "svm" | "indobert") => {
-    setModel(newModel);
-    setLatencyMs(newModel === "svm" ? 1.38 : 46.2);
-  };
-
   const handleRescan = () => {
     setIsScanning(true);
     setTimeout(() => {
       setIsScanning(false);
-      setLatencyMs(model === "svm" ? 1.42 : 45.8);
-    }, 700);
+      setLatencyMs(1.42);
+    }, 600);
   };
-
   const handleStatsChange = (newFlagged: number, newClean: number) => {
     setFlaggedCount(newFlagged);
     setCleanCount(newClean);
@@ -45,8 +38,6 @@ export function InspectWorkspace({ initialVideo, initialComments }: InspectWorks
     <div className="w-full flex flex-col gap-6">
       <InspectHeader video={initialVideo} />
       <ModelBar
-        model={model}
-        onModelChange={handleModelChange}
         totalComments={flaggedCount + cleanCount}
         flaggedCount={flaggedCount}
         cleanCount={cleanCount}

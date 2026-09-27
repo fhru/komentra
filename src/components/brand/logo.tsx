@@ -1,14 +1,22 @@
+import Link from "next/link";
+
 interface LogoProps {
   size?: number;
   className?: string;
   showWordmark?: boolean;
+  href?: string | null;
 }
 
-export function Logo({ size = 20, className = "", showWordmark = true }: LogoProps) {
-  return (
-    <div className={`flex items-center gap-2.5 ${className}`}>
+export function Logo({
+  size = 20,
+  className = "",
+  showWordmark = true,
+  href = "/",
+}: LogoProps) {
+  const content = (
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
       {/* Minimalist Geometric Monogram: Shield + Monogram K with Ember Core */}
-      <div className="relative flex items-center justify-center shrink-0">
+      <span className="relative flex items-center justify-center shrink-0">
         <svg
           width={size}
           height={size}
@@ -50,15 +58,29 @@ export function Logo({ size = 20, className = "", showWordmark = true }: LogoPro
             className="fill-ember"
           />
         </svg>
-      </div>
+      </span>
 
       {showWordmark && (
-        <span className="font-sans text-base font-medium tracking-tight text-ink">
+        <span className="font-sans text-base font-medium tracking-tight text-ink group-hover:text-ink/80 transition-colors">
           Komentra
         </span>
       )}
-    </div>
+    </span>
   );
+
+  if (href) {
+    return (
+      <Link
+        href={href}
+        className="inline-flex items-center focus:outline-none focus-visible:ring-1 focus-visible:ring-ink rounded group cursor-pointer"
+        aria-label="Komentra - Kembali ke Beranda"
+      >
+        {content}
+      </Link>
+    );
+  }
+
+  return content;
 }
 
 export function LogoIcon({ size = 20, className = "" }: { size?: number; className?: string }) {

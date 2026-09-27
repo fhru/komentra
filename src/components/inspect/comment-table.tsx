@@ -243,7 +243,7 @@ export function CommentTable({ initialComments, onStatsChange }: CommentTablePro
             <Button
               size="sm"
               onClick={() => handleOpenActionModal("delete")}
-              className="bg-crimson text-parchment hover:bg-crimson/90 text-xs h-7.5 px-3.5 rounded font-medium"
+              className="bg-crimson text-white hover:bg-crimson/90 text-xs h-7.5 px-3.5 rounded font-medium"
             >
               <TrashSimple size={13} data-icon="inline-start" />
               Hapus Terpilih ({selectedIds.size})

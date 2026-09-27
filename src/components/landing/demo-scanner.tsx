@@ -1,16 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Cpu, Lightning, ArrowsClockwise, CheckCircle, WarningOctagon, Sparkle } from "@phosphor-icons/react";
+import { ArrowsClockwise, CheckCircle, WarningOctagon, Sparkle } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { SAMPLE_PRESETS, predictComments, type SinglePrediction } from "@/lib/api-client";
 
 export function DemoScanner() {
-  const [model, setModel] = useState<"svm" | "indobert">("svm");
+
   const [inputText, setInputText] = useState(SAMPLE_PRESETS[0].text);
   const [isScanning, setIsScanning] = useState(false);
   const [activePresetIndex, setActivePresetIndex] = useState<number>(0);
@@ -24,15 +23,14 @@ export function DemoScanner() {
   });
   const [latency, setLatency] = useState<number>(1.38);
 
-  const handleScan = async (textToScan: string = inputText, targetModel = model) => {
+  const handleScan = async (textToScan: string = inputText) => {
     if (!textToScan.trim()) return;
     setIsScanning(true);
 
     try {
-      const response = await predictComments(
-        [{ id: `demo-${Date.now()}`, text: textToScan }],
-        targetModel
-      );
+      const response = await predictComments([
+        { id: `demo-${Date.now()}`, text: textToScan },
+      ]);
 
       if (response.predictions.length > 0) {
         setResult(response.predictions[0]);
@@ -47,12 +45,7 @@ export function DemoScanner() {
     setActivePresetIndex(index);
     const text = SAMPLE_PRESETS[index].text;
     setInputText(text);
-    handleScan(text, model);
-  };
-
-  const handleModelChange = (newModel: "svm" | "indobert") => {
-    setModel(newModel);
-    handleScan(inputText, newModel);
+    handleScan(text);
   };
 
   return (
@@ -68,44 +61,15 @@ export function DemoScanner() {
         </div>
 
         <Card className="bg-bone border border-stone/50 shadow-sm p-4 sm:p-6 md:p-8 flex flex-col gap-5 sm:gap-6">
-          {/* Controls Header: Model Selector & Status */}
+          {/* Controls Header: Single Model Status & Latency */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-4 border-b border-stone/30">
-            <div className="flex flex-col gap-1.5 w-full sm:w-auto">
-              <span className="text-xs sm:text-sm font-sans text-driftwood">Model:</span>
-              <ToggleGroup
-                value={[model]}
-                onValueChange={(val) => {
-                  const selected = val[val.length - 1];
-                  if (selected === "svm" || selected === "indobert") {
-                    handleModelChange(selected);
-                  }
-                }}
-                className="grid grid-cols-2 sm:inline-flex p-1 bg-parchment border border-stone/50 rounded gap-1 w-full sm:w-auto"
-              >
-                <ToggleGroupItem
-                  value="svm"
-                  className="flex items-center justify-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-sans rounded data-[state=on]:bg-ink data-[state=on]:text-parchment font-medium"
-                >
-                  <Lightning size={15} weight="fill" />
-                  SVM Linear
-                </ToggleGroupItem>
-                <ToggleGroupItem
-                  value="indobert"
-                  className="flex items-center justify-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-sans rounded data-[state=on]:bg-ink data-[state=on]:text-parchment font-medium"
-                >
-                  <Cpu size={15} weight="fill" />
-                  IndoBERT
-                </ToggleGroupItem>
-              </ToggleGroup>
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-sans text-ink">
+              <span className="size-2 rounded-full bg-forest"></span>
+              <span className="font-medium">Deteksi Otomatis Aktif</span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-mono text-ash sm:self-end">
-              <span className="inline-block size-2 rounded-full bg-forest"></span>
-              <span>
-                {model === "svm"
-                  ? "Latensi: ~1.4 ms/komentar"
-                  : "Akurasi: 99.1% F1"}
-              </span>
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-sans text-ash">
+              <span>Kecepatan: ~1.4 ms/komentar</span>
             </div>
           </div>
 

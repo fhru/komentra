@@ -79,7 +79,7 @@ export function DeleteModal({
             size="sm"
             onClick={onConfirm}
             disabled={isProcessing}
-            className="text-xs bg-crimson text-parchment hover:bg-crimson/90 h-8 px-4 rounded font-medium"
+            className="text-xs bg-crimson text-white hover:bg-crimson/90 h-8 px-4 rounded font-medium"
           >
             {isProcessing ? (
               <>

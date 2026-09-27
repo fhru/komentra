@@ -6,22 +6,22 @@ import { Card } from "@/components/ui/card";
 
 export function FeaturesBento() {
   return (
-    <section id="models" className="w-full py-10 sm:py-16">
+    <section id="features" className="w-full py-10 sm:py-16">
       <div className="max-w-[1300px] mx-auto px-4 sm:px-6 flex flex-col gap-8 sm:gap-10">
         <div className="flex flex-col gap-3 max-w-[720px]">
           <Badge
             variant="outline"
             className="w-fit border-stone/60 text-xs sm:text-sm font-mono text-driftwood py-1 px-3.5 bg-bone rounded"
           >
-            Spesifikasi model
+            Fitur utama
           </Badge>
 
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-normal tracking-tight text-ink leading-tight">
-            Dua model sesuai kebutuhan volume komentar.
+            Pemindaian komentar berkecepatan tinggi.
           </h2>
 
           <p className="text-sm sm:text-base text-driftwood leading-relaxed max-w-[62ch]">
-            Pilih SVM untuk pemrosesan cepat sub-2ms pada ribuan komentar, atau IndoBERT untuk analisis semantik kalimat penuh.
+            Menganalisis dan menyortir ribuan baris komentar secara instan untuk membersihkan channel Anda dari bot promosi.
           </p>
         </div>
 
@@ -34,43 +34,43 @@ export function FeaturesBento() {
                 <div className="size-7 rounded bg-parchment border border-stone/50 flex items-center justify-center text-ink">
                   <Lightning size={16} weight="fill" />
                 </div>
-                <span className="text-xs sm:text-sm font-mono text-ember font-medium">Model deteksi</span>
+                <span className="text-xs sm:text-sm font-mono text-ember font-medium">Kecepatan analisis</span>
               </div>
 
               <h3 className="text-lg sm:text-xl md:text-2xl font-medium text-ink">
-                SVM Linear dan IndoBERT Transformer
+                Analisis Instan Sub-Milidetik
               </h3>
 
               <p className="text-sm text-driftwood leading-relaxed max-w-[56ch]">
-                SVM menyortir ribuan baris komentar dalam hitungan milidetik. IndoBERT memahami konteks sindiran saat bot menyamarkan teks promosi.
+                Sistem memproses ribuan baris komentar dalam sekejap tanpa jeda server, ideal untuk moderasi video YouTube bervolume tinggi.
               </p>
             </div>
 
-            {/* Visual comparison widget */}
+            {/* Visual metrics widget */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
               <div className="p-4 rounded border border-stone/40 bg-parchment flex flex-col gap-2.5">
-                <div className="flex items-center justify-between text-sm font-mono">
-                  <span className="text-ink font-semibold">SVM Linear</span>
-                  <span className="text-forest font-medium">Sub-2ms</span>
+                <div className="flex items-center justify-between text-sm font-sans">
+                  <span className="text-ink font-semibold">Kecepatan Analisis</span>
+                  <span className="text-forest font-mono font-medium">~1.4 ms</span>
                 </div>
                 <div className="w-full bg-bone h-2 rounded overflow-hidden">
                   <div className="bg-ink h-full w-[96%] rounded"></div>
                 </div>
-                <span className="text-xs font-mono text-ash">
-                  Pindai ribuan komentar seketika
+                <span className="text-xs font-sans text-ash">
+                  Pemrosesan instan per komentar
                 </span>
               </div>
 
               <div className="p-4 rounded border border-stone/40 bg-parchment flex flex-col gap-2.5">
-                <div className="flex items-center justify-between text-sm font-mono">
-                  <span className="text-ink font-semibold">IndoBERT Transformer</span>
-                  <span className="text-ember font-medium">99.1% F1</span>
+                <div className="flex items-center justify-between text-sm font-sans">
+                  <span className="text-ink font-semibold">Konsumsi Memori</span>
+                  <span className="text-ember font-mono font-medium">&lt; 5 MB</span>
                 </div>
                 <div className="w-full bg-bone h-2 rounded overflow-hidden">
-                  <div className="bg-ember h-full w-[99%] rounded"></div>
+                  <div className="bg-ember h-full w-[98%] rounded"></div>
                 </div>
-                <span className="text-xs font-mono text-ash">
-                  Evaluasi makna kalimat utuh tanpa reduksi
+                <span className="text-xs font-sans text-ash">
+                  Ringan, tanpa jeda loading
                 </span>
               </div>
             </div>

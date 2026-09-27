@@ -91,19 +91,19 @@ export function VideoList() {
                   height={360}
                   className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-200"
                 />
-                <span className="absolute bottom-2 right-2 bg-ink/85 text-parchment font-mono text-xs px-2 py-0.5 rounded backdrop-blur-xs">
+                <span className="absolute bottom-2 right-2 bg-black/80 text-white font-mono text-xs px-2 py-0.5 rounded backdrop-blur-xs">
                   {video.duration}
                 </span>
 
                 {/* Status Overlay Tag */}
-                <div className="absolute top-2 left-2">
+                <div className="absolute top-2.5 left-2.5 z-10">
                   {video.status === "needs_review" ? (
-                    <Badge variant="destructive" className="bg-crimson text-parchment border-none font-sans text-xs px-2.5 py-0.5 inline-flex items-center gap-1 rounded font-medium shadow-xs">
+                    <Badge variant="destructive" className="font-sans text-xs px-2.5 py-1 inline-flex items-center gap-1.5 rounded font-medium shadow-md">
                       <WarningOctagon size={13} weight="fill" />
                       {video.flaggedSpamCount} Spam
                     </Badge>
                   ) : (
-                    <Badge variant="secondary" className="bg-forest text-parchment border-none font-sans text-xs px-2.5 py-0.5 inline-flex items-center gap-1 rounded font-medium shadow-xs">
+                    <Badge variant="forest" className="font-sans text-xs px-2.5 py-1 inline-flex items-center gap-1.5 rounded font-medium shadow-md">
                       <CheckCircle size={13} weight="fill" />
                       Bersih
                     </Badge>
