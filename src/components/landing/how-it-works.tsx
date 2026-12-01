@@ -6,60 +6,60 @@ export function HowItWorks() {
   const steps = [
     {
       num: "01",
-      title: "Hubungkan Channel YouTube",
-      desc: "Masuk dengan akun Google untuk memberi izin moderasi komentar lewat YouTube Data API resmi.",
+      title: "Hubungkan akun Google",
+      desc: "Login pakai akun Google kamu buat kasih izin moderasi lewat YouTube Data API resmi.",
       icon: IdentificationCard,
     },
     {
       num: "02",
-      title: "Pemeriksaan Komentar Otomatis",
-      desc: "Sistem memulihkan variasi ejaan leetspeak dan memindai komentar video untuk mendeteksi promosi judi.",
+      title: "Scan komentar video",
+      desc: "Pilih video yang mau dicek, lalu biarin sistem nyari komentar promosi judi secara otomatis.",
       icon: MagnifyingGlass,
     },
     {
       num: "03",
-      title: "Pembersihan Massal Terarah",
-      desc: "Periksa daftar komentar yang terdeteksi di antrean karantina, lalu hapus atau blokir akun bot dengan satu konfirmasi.",
+      title: "Hapus yang gak perlu",
+      desc: "Cek ulang daftar spam yang ketangkep, terus hapus komentar atau blokir akunnya sekali klik.",
       icon: TrashSimple,
     },
   ];
 
   return (
-    <section id="workflow" className="w-full py-10 sm:py-16">
-      <div className="max-w-[1300px] mx-auto px-4 sm:px-6 flex flex-col gap-8 sm:gap-12">
+    <section id="workflow" className="w-full py-16 sm:py-24 scroll-mt-16">
+      <div className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-12 sm:gap-16">
         {/* Section Header */}
-        <div className="flex flex-col gap-2.5 max-w-[680px]">
-          <h2 className="text-2xl sm:text-4xl font-normal tracking-tight text-ink leading-tight">
-            Tiga langkah ringkas mengamankan channel Anda.
+        <div className="flex flex-col gap-4 max-w-[780px]">
+          <h2 className="text-4xl sm:text-5xl lg:text-[56px] font-normal tracking-[-0.025em] text-ink leading-[1.08]">
+            Cara pakainya simpel aja.
           </h2>
-          <p className="text-sm sm:text-base text-driftwood leading-relaxed max-w-[62ch]">
-            Tiga langkah dari menghubungkan akun hingga membersihkan komentar spam dari video Anda.
+          <p className="text-lg sm:text-xl text-driftwood leading-relaxed max-w-[54ch]">
+            Cukup tiga langkah dari login sampai komentar spam bersih dari video kamu.
           </p>
         </div>
 
-        {/* Minimalist Segmented Container with 1px Hairline Dividers */}
-        <div className="bg-bone border border-stone/60 rounded overflow-hidden shadow-xs grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-stone/50">
+        {/* Open Editorial 3-Column Index */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
           {steps.map((step) => {
             const Icon = step.icon;
             return (
               <div
-                key={step.title}
-                className="p-7 sm:p-9 flex flex-col justify-between gap-8 hover:bg-parchment/25 transition-colors group"
+                key={step.num}
+                className="border-t border-stone/70 pt-8 flex flex-col gap-6 group"
               >
-                {/* Top Row: Raw Minimalist Icon on Left, Quiet Numeral on Right */}
                 <div className="flex items-center justify-between">
-                  <Icon size={22} className="text-ink group-hover:text-ember transition-colors" />
-                  <span className="font-mono text-xs text-ash tracking-widest font-medium">
+                  <span className="font-mono text-5xl sm:text-6xl font-normal tracking-tighter text-ember leading-none">
                     {step.num}
                   </span>
+                  <div className="size-11 rounded bg-bone border border-stone/60 flex items-center justify-center text-ink group-hover:border-ink transition-colors">
+                    <Icon size={22} />
+                  </div>
                 </div>
 
-                {/* Bottom Row: Title & Clear Paragraph */}
-                <div className="flex flex-col gap-2">
-                  <h3 className="text-lg sm:text-xl font-medium text-ink leading-snug">
+                <div className="flex flex-col gap-3">
+                  <h3 className="text-2xl sm:text-3xl font-normal tracking-[-0.015em] text-ink leading-snug">
                     {step.title}
                   </h3>
-                  <p className="text-sm text-driftwood leading-relaxed">
+                  <p className="text-base sm:text-lg text-driftwood leading-relaxed">
                     {step.desc}
                   </p>
                 </div>

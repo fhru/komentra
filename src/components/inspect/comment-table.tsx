@@ -98,9 +98,10 @@ export function CommentTable({ initialComments, onStatsChange }: CommentTablePro
       setIsProcessing(false);
       setIsModalOpen(false);
 
-      const msg = modalAction === "delete"
-        ? `${deletedCount} komentar berhasil dihapus dari video.`
-        : `${deletedCount} akun pembuat spam berhasil disembunyikan.`;
+      const msg =
+        modalAction === "delete"
+          ? `${deletedCount} komentar sudah dihapus dari video.`
+          : `${deletedCount} akun spam sudah disembunyikan dari channel.`;
       setActionSuccessMessage(msg);
       setTimeout(() => setActionSuccessMessage(null), 4000);
 
@@ -111,30 +112,28 @@ export function CommentTable({ initialComments, onStatsChange }: CommentTablePro
   };
 
   return (
-    <div className="w-full flex flex-col gap-4">
-      {/* Action Success Alert Notification */}
-      {/* Action Success Alert Notification using shadcn Alert */}
+    <div className="w-full flex flex-col gap-5">
+      {/* Action Success Alert */}
       {actionSuccessMessage && (
-        <Alert className="p-3 px-4 rounded bg-forest/15 border border-forest/30 text-forest text-xs font-sans flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Check size={14} weight="bold" />
-            <AlertDescription className="text-forest text-xs m-0 p-0 font-sans">
+        <Alert className="p-4 sm:px-5 rounded bg-forest/15 border border-forest/35 text-forest text-sm sm:text-base font-sans flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <Check size={18} weight="bold" className="shrink-0" />
+            <AlertDescription className="text-forest text-sm sm:text-base m-0 p-0 font-sans font-medium">
               {actionSuccessMessage}
             </AlertDescription>
           </div>
           <button
             type="button"
             onClick={() => setActionSuccessMessage(null)}
-            className="text-forest hover:text-forest/80 cursor-pointer font-medium text-xs"
+            className="text-forest hover:text-forest/80 cursor-pointer font-medium text-sm sm:text-base shrink-0"
           >
             Tutup
           </button>
         </Alert>
       )}
 
-      {/* Main Toolbar & Filters */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        {/* Filter Tabs using shadcn Tabs */}
+      {/* Main Toolbar & Filters (All uniform h-12 = 48px) */}
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         <Tabs
           value={filter}
           onValueChange={(val) => {
@@ -142,136 +141,156 @@ export function CommentTable({ initialComments, onStatsChange }: CommentTablePro
               setFilter(val);
             }
           }}
-          className="self-start sm:self-auto"
+          className="self-start xl:self-auto"
         >
-          <TabsList className="bg-bone border border-stone/50 p-1 h-auto rounded gap-1">
-            <TabsTrigger value="all" className="px-3 py-1.5 text-xs sm:text-sm font-sans rounded data-[state=active]:bg-ink data-[state=active]:text-parchment text-driftwood">
-              Semua Komentar ({comments.length})
+          <TabsList className="bg-bone border border-stone/60 p-1 group-data-horizontal/tabs:h-12 h-12 rounded gap-1">
+            <TabsTrigger
+              value="all"
+              className="h-full px-4 text-sm sm:text-base font-sans rounded text-driftwood hover:text-ink data-active:bg-ink data-active:text-parchment dark:data-active:bg-ink dark:data-active:text-parchment dark:data-active:border-transparent cursor-pointer"
+            >
+              Semua ({comments.length})
             </TabsTrigger>
-            <TabsTrigger value="spam" className="flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-sans rounded data-[state=active]:bg-ink data-[state=active]:text-parchment text-driftwood">
-              <span className="size-1.5 rounded-full bg-crimson"></span>
-              Spam Judi ({spamCount})
+            <TabsTrigger
+              value="spam"
+              className="h-full flex items-center gap-2 px-4 text-sm sm:text-base font-sans rounded text-driftwood hover:text-ink data-active:bg-ink data-active:text-parchment dark:data-active:bg-ink dark:data-active:text-parchment dark:data-active:border-transparent cursor-pointer"
+            >
+              <span className="size-2 rounded-full bg-crimson shrink-0" />
+              Spam ({spamCount})
             </TabsTrigger>
-            <TabsTrigger value="clean" className="flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-sans rounded data-[state=active]:bg-ink data-[state=active]:text-parchment text-driftwood">
-              <span className="size-1.5 rounded-full bg-forest"></span>
-              Komentar Aman ({cleanCount})
+            <TabsTrigger
+              value="clean"
+              className="h-full flex items-center gap-2 px-4 text-sm sm:text-base font-sans rounded text-driftwood hover:text-ink data-active:bg-ink data-active:text-parchment dark:data-active:bg-ink dark:data-active:text-parchment dark:data-active:border-transparent cursor-pointer"
+            >
+              <span className="size-2 rounded-full bg-forest shrink-0" />
+              Aman ({cleanCount})
             </TabsTrigger>
           </TabsList>
         </Tabs>
 
-        {/* Secondary Actions: Quick Select, Toggle Leetspeak, Search */}
-        <div className="flex flex-wrap items-center gap-2.5">
+        {/* Secondary Actions */}
+        <div className="flex flex-wrap items-center gap-3">
           {spamCount > 0 && (
             <Button
               variant="secondary"
-              size="sm"
+              size="default"
               onClick={handleSelectAllSpam}
-              className="bg-linen text-ink hover:bg-stone/40 h-8 px-3 rounded text-xs font-medium"
+              className="bg-linen text-ink hover:bg-stone/50 h-12 px-4 rounded text-sm sm:text-base font-medium whitespace-nowrap active:scale-[0.98] transition-all cursor-pointer"
             >
-              <CheckSquare size={13} data-icon="inline-start" />
+              <CheckSquare size={17} data-icon="inline-start" />
               Pilih Semua Spam ({spamCount})
             </Button>
           )}
 
           <Button
             variant="ghost"
-            size="sm"
+            size="default"
             onClick={() => setShowNormalized(!showNormalized)}
-            className={`h-8 px-3 rounded text-xs sm:text-sm font-sans border transition-colors ${
+            className={`h-12 px-4 rounded text-sm sm:text-base font-sans border transition-colors whitespace-nowrap cursor-pointer ${
               showNormalized
                 ? "border-ember text-ember bg-ember/10 font-medium"
-                : "border-stone/50 text-driftwood hover:text-ink"
+                : "border-stone/60 bg-bone text-driftwood hover:text-ink"
             }`}
           >
             {showNormalized ? (
               <>
-                <EyeSlash size={13} data-icon="inline-start" />
-                Teks Normalisasi Aktif
+                <EyeSlash size={17} data-icon="inline-start" />
+                Normalisasi Aktif
               </>
             ) : (
               <>
-                <Eye size={13} data-icon="inline-start" />
+                <Eye size={17} data-icon="inline-start" />
                 Lihat Normalisasi
               </>
             )}
           </Button>
 
-          {/* Search Box using shadcn Input */}
-          <div className="relative w-full sm:w-56">
-            <MagnifyingGlass size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-ash z-10 pointer-events-none" />
+          {/* Search Box */}
+          <div className="relative w-full sm:w-64">
+            <MagnifyingGlass
+              size={18}
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-driftwood z-10 pointer-events-none"
+            />
             <Input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari komentar..."
-              className="w-full bg-bone border border-stone/50 pl-7 pr-3 text-xs sm:text-sm font-sans text-ink placeholder:text-mist h-8"
+              className="w-full bg-bone border border-stone/60 pl-11 pr-4 text-base font-sans text-ink placeholder:text-driftwood/70 h-12 rounded"
             />
           </div>
         </div>
       </div>
 
-      {/* Floating Bulk Action Bar when items selected */}
+      {/* Floating Bulk Action Bar */}
       {selectedIds.size > 0 && (
-        <div className="p-3 px-4 rounded bg-bone border border-stone/70 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-in fade-in duration-150">
-          <div className="flex items-center gap-2 text-xs sm:text-sm font-sans text-ink">
-            <span className="font-semibold font-mono text-ember bg-ember/15 px-2 py-0.5 rounded">
+        <div className="p-4 sm:p-5 rounded bg-bone border border-ink/40 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-in fade-in duration-150">
+          <div className="flex items-center gap-3 text-base font-sans text-ink">
+            <span className="font-semibold font-mono text-ember bg-ember/15 px-3 py-1 rounded text-base">
               {selectedIds.size}
             </span>
-            <span>komentar dipilih</span>
+            <span className="font-medium">komentar dipilih</span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
             <Button
               variant="ghost"
-              size="sm"
+              size="default"
               onClick={() => setSelectedIds(new Set())}
-              className="text-xs text-driftwood hover:text-ink h-7.5 px-2.5 rounded"
+              className="text-sm sm:text-base text-driftwood hover:text-ink h-10 px-3.5 rounded cursor-pointer"
             >
-              Batal Pilihan
+              Batal
             </Button>
 
             <Button
               variant="secondary"
-              size="sm"
+              size="default"
               onClick={() => handleOpenActionModal("hide")}
-              className="bg-linen text-ink hover:bg-stone/40 text-xs h-7.5 px-3 rounded font-medium"
+              className="bg-linen text-ink hover:bg-stone/50 text-sm sm:text-base h-10 px-4 rounded font-medium whitespace-nowrap active:scale-[0.98] transition-all cursor-pointer"
             >
-              <UserMinus size={13} data-icon="inline-start" />
-              Sembunyikan Pengguna
+              <UserMinus size={16} data-icon="inline-start" />
+              Sembunyikan Akun
             </Button>
 
             <Button
-              size="sm"
+              size="default"
               onClick={() => handleOpenActionModal("delete")}
-              className="bg-crimson text-white hover:bg-crimson/90 text-xs h-7.5 px-3.5 rounded font-medium"
+              className="bg-crimson text-white hover:bg-crimson/90 text-sm sm:text-base h-10 px-5 rounded font-medium whitespace-nowrap active:scale-[0.98] transition-all cursor-pointer"
             >
-              <TrashSimple size={13} data-icon="inline-start" />
-              Hapus Terpilih ({selectedIds.size})
+              <TrashSimple size={16} data-icon="inline-start" />
+              Hapus ({selectedIds.size})
             </Button>
           </div>
         </div>
       )}
 
-      {/* Comment List Rows */}
+      {/* Comment List */}
       {filteredComments.length === 0 ? (
-        <Card className="bg-bone border border-stone/50 p-12 text-center flex flex-col items-center justify-center gap-2">
-          <Funnel size={28} className="text-ash" />
-          <span className="text-sm font-medium text-ink">Tidak ada komentar di daftar ini</span>
-          <span className="text-xs text-driftwood">Semua komentar pada kategori ini telah selesai ditinjau.</span>
+        <Card className="bg-bone border border-stone/60 p-14 text-center flex flex-col items-center justify-center gap-3 rounded">
+          <Funnel size={32} className="text-driftwood" />
+          <span className="text-lg sm:text-xl font-medium text-ink">
+            Gak ada komentar di daftar ini
+          </span>
+          <span className="text-base text-driftwood">
+            Semua komentar pada filter ini sudah beres ditinjau.
+          </span>
         </Card>
       ) : (
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-3.5">
           {/* Master Select Bar */}
-          {/* Master Select Bar using shadcn Checkbox */}
-          <div className="flex items-center justify-between px-3 py-1.5 text-xs font-sans text-ash border-b border-stone/30">
-            <label className="flex items-center gap-2 cursor-pointer select-none">
+          <div className="flex items-center justify-between px-4 py-2.5 text-sm sm:text-base font-sans text-driftwood border-b border-stone/40">
+            <label className="flex items-center gap-3 cursor-pointer select-none hover:text-ink transition-colors">
               <Checkbox
-                checked={selectedIds.size === filteredComments.length && filteredComments.length > 0}
+                checked={
+                  selectedIds.size === filteredComments.length &&
+                  filteredComments.length > 0
+                }
                 onCheckedChange={handleToggleSelectAllVisible}
               />
-              <span>Pilih Semua di Tampilan</span>
+              <span className="font-medium">Pilih semua di halaman ini</span>
             </label>
-            <span>{filteredComments.length} baris komentar</span>
+            <span className="font-mono text-sm">
+              {filteredComments.length} komentar
+            </span>
           </div>
 
           {filteredComments.map((comment) => {
@@ -279,50 +298,52 @@ export function CommentTable({ initialComments, onStatsChange }: CommentTablePro
             return (
               <Card
                 key={comment.id}
-                className={`p-4 transition-all flex flex-col gap-3 shadow-xs border ${
+                className={`p-5 sm:p-6 transition-all flex flex-col gap-4 shadow-xs border rounded ${
                   isSelected
-                    ? "bg-bone/90 border-ink"
+                    ? "bg-bone border-ink ring-1 ring-ink/15"
                     : comment.isGambling
-                    ? "bg-bone border-stone/60 hover:border-crimson/40"
-                    : "bg-bone border-stone/50 hover:border-stone"
+                    ? "bg-bone border-stone/60 hover:border-crimson/45"
+                    : "bg-bone border-stone/60 hover:border-stone"
                 }`}
               >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-start gap-3 flex-1 min-w-0">
-                    {/* shadcn Checkbox */}
+                <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                  <div className="flex items-start gap-4 flex-1 min-w-0">
                     <Checkbox
                       checked={isSelected}
                       onCheckedChange={() => handleToggleRow(comment.id)}
-                      className="mt-0.5"
+                      className="mt-1.5"
                     />
 
-                    {/* shadcn Avatar */}
-                    <Avatar className="size-8 rounded-full shrink-0 border border-stone/40 bg-parchment">
-                      <AvatarImage src={comment.authorAvatar} alt={comment.authorName} className="object-cover" />
-                      <AvatarFallback className="text-xs font-sans text-ink">
+                    <Avatar className="size-10 rounded border border-stone/50 bg-parchment shrink-0">
+                      <AvatarImage
+                        src={comment.authorAvatar}
+                        alt={comment.authorName}
+                        className="object-cover"
+                      />
+                      <AvatarFallback className="text-sm font-sans text-ink">
                         {comment.authorName.slice(0, 2).toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
-                    {/* Comment Details */}
-                    <div className="flex flex-col gap-1.5 flex-1 min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-medium text-ink truncate">
+
+                    <div className="flex flex-col gap-2.5 flex-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="text-base font-medium text-ink truncate">
                           {comment.authorName}
                         </span>
-                        <span className="text-xs font-sans text-ash">
+                        <span className="text-sm font-sans text-driftwood">
                           {comment.publishedAt}
                         </span>
                       </div>
 
-                      {/* Comment Content (Raw or Normalized) */}
-                      <p className="text-sm sm:text-base font-sans text-ink leading-relaxed break-words bg-parchment/60 p-3 rounded border border-stone/30">
+                      {/* Comment Body */}
+                      <p className="text-base sm:text-lg font-sans text-ink leading-relaxed break-words bg-parchment/75 p-4 rounded border border-stone/40">
                         {showNormalized ? comment.normalizedText : comment.rawText}
                       </p>
 
                       {showNormalized && comment.isGambling && (
-                        <div className="text-xs font-sans text-ash flex items-center gap-1.5 pt-0.5">
-                          <span className="text-mist">Teks Asli:</span>
-                          <span className="line-through text-driftwood truncate">
+                        <div className="text-sm font-sans text-driftwood flex flex-wrap items-center gap-2 pt-0.5">
+                          <span className="font-mono text-ember">Asli:</span>
+                          <span className="line-through text-driftwood break-words">
                             {comment.rawText}
                           </span>
                         </div>
@@ -330,41 +351,46 @@ export function CommentTable({ initialComments, onStatsChange }: CommentTablePro
                     </div>
                   </div>
 
-                  {/* Status Badge & Row Actions */}
-                  <div className="flex flex-col sm:flex-row items-end sm:items-center gap-2 shrink-0">
+                  {/* Status Badge & Individual Row Actions */}
+                  <div className="flex flex-row md:flex-col items-center md:items-end justify-between md:justify-start gap-3 shrink-0 pl-10 md:pl-0">
                     {comment.isGambling ? (
-                      <Badge variant="destructive" className="bg-crimson/15 text-crimson border-none font-sans text-xs px-2.5 py-1 inline-flex items-center gap-1 rounded font-medium">
-                        <WarningOctagon size={13} weight="fill" />
+                      <Badge
+                        variant="destructive"
+                        className="bg-crimson/15 text-crimson border-none font-sans text-sm px-3 py-1 inline-flex items-center gap-1.5 rounded font-medium"
+                      >
+                        <WarningOctagon size={15} weight="fill" />
                         Spam ({(comment.confidence * 100).toFixed(1)}%)
                       </Badge>
                     ) : (
-                      <Badge variant="secondary" className="bg-forest/15 text-forest border-none font-sans text-xs px-2.5 py-1 inline-flex items-center gap-1 rounded font-medium">
-                        <CheckCircle size={13} weight="fill" />
+                      <Badge
+                        variant="secondary"
+                        className="bg-forest/15 text-forest border-none font-sans text-sm px-3 py-1 inline-flex items-center gap-1.5 rounded font-medium"
+                      >
+                        <CheckCircle size={15} weight="fill" />
                         Aman ({(comment.confidence * 100).toFixed(1)}%)
                       </Badge>
                     )}
 
-                    {/* Individual Row Action Buttons */}
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-1.5">
                       <Button
                         variant="ghost"
-                        size="sm"
+                        size="default"
                         onClick={() => handleOpenActionModal("hide", comment.id)}
-                        className="size-7 p-0 text-driftwood hover:text-ink rounded"
-                        title="Sembunyikan pengguna ini dari channel"
-                        aria-label="Sembunyikan pengguna"
+                        className="size-9 p-0 text-driftwood hover:text-ink hover:bg-stone/25 rounded cursor-pointer"
+                        title="Sembunyikan akun ini dari channel"
+                        aria-label="Sembunyikan akun"
                       >
-                        <UserMinus size={14} />
+                        <UserMinus size={18} />
                       </Button>
                       <Button
                         variant="ghost"
-                        size="sm"
+                        size="default"
                         onClick={() => handleOpenActionModal("delete", comment.id)}
-                        className="size-7 p-0 text-crimson hover:bg-crimson/10 rounded"
-                        title="Hapus komentar ini secara permanen"
+                        className="size-9 p-0 text-crimson hover:bg-crimson/12 rounded cursor-pointer"
+                        title="Hapus komentar ini"
                         aria-label="Hapus komentar"
                       >
-                        <TrashSimple size={14} />
+                        <TrashSimple size={18} />
                       </Button>
                     </div>
                   </div>

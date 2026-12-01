@@ -11,9 +11,12 @@ interface InspectWorkspaceProps {
   initialComments: CommentRecord[];
 }
 
-export function InspectWorkspace({ initialVideo, initialComments }: InspectWorkspaceProps) {
+export function InspectWorkspace({
+  initialVideo,
+  initialComments,
+}: InspectWorkspaceProps) {
   const [isScanning, setIsScanning] = useState(false);
-  const [latencyMs, setLatencyMs] = useState(1.38);
+  const [latencyMs, setLatencyMs] = useState(1.4);
 
   const [flaggedCount, setFlaggedCount] = useState(
     initialComments.filter((c) => c.isGambling).length
@@ -26,16 +29,17 @@ export function InspectWorkspace({ initialVideo, initialComments }: InspectWorks
     setIsScanning(true);
     setTimeout(() => {
       setIsScanning(false);
-      setLatencyMs(1.42);
-    }, 600);
+      setLatencyMs(1.2);
+    }, 450);
   };
+
   const handleStatsChange = (newFlagged: number, newClean: number) => {
     setFlaggedCount(newFlagged);
     setCleanCount(newClean);
   };
 
   return (
-    <div className="w-full flex flex-col gap-6">
+    <div className="w-full flex flex-col gap-7 sm:gap-8">
       <InspectHeader video={initialVideo} />
       <ModelBar
         totalComments={flaggedCount + cleanCount}

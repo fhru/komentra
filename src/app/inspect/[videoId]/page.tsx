@@ -30,7 +30,7 @@ export default async function InspectPage({ params }: PageProps) {
   return (
     <div className="min-h-[100dvh] bg-background text-foreground flex flex-col font-sans selection:bg-ember/30 selection:text-ink">
       <Navbar />
-      <main className="flex-1 max-w-[1300px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-6">
+      <main className="flex-1 max-w-[1300px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 flex flex-col gap-8">
         <InspectWorkspace initialVideo={data.video} initialComments={data.comments} />
       </main>
       <Footer />

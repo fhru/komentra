@@ -32,62 +32,64 @@ export function DeleteModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="bg-bone border border-stone/60 p-6 max-w-[460px] rounded">
-        <DialogHeader className="flex flex-col gap-2">
-          <div className="flex items-center gap-2 text-crimson">
-            <WarningOctagon size={20} weight="fill" />
-            <DialogTitle className="text-base font-medium text-ink">
-              {isDelete ? "Konfirmasi Hapus Komentar" : "Konfirmasi Sembunyikan Pengguna"}
+      <DialogContent className="bg-bone border border-stone/60 p-7 sm:p-8 max-w-[500px] rounded">
+        <DialogHeader className="flex flex-col gap-3">
+          <div className="flex items-center gap-2.5 text-crimson">
+            <WarningOctagon size={24} weight="fill" />
+            <DialogTitle className="text-xl sm:text-2xl font-medium text-ink tracking-tight">
+              {isDelete ? "Hapus komentar terpilih?" : "Sembunyikan akun ini?"}
             </DialogTitle>
           </div>
-          <DialogDescription className="text-xs text-driftwood leading-relaxed pt-1">
+          <DialogDescription className="text-base text-driftwood leading-relaxed pt-1">
             {isDelete ? (
               <>
-                Anda akan menghapus{" "}
+                Kamu bakal menghapus permanen{" "}
                 <strong className="text-ink font-semibold font-mono">
-                  {selectedCount} komentar terpilih
+                  {selectedCount} komentar
                 </strong>{" "}
-                secara permanen dari video YouTube Anda melalui izin resmi YouTube Data API v3.
+                langsung dari video YouTube lewat YouTube Data API.
               </>
             ) : (
               <>
-                Anda akan menyembunyikan{" "}
+                Kamu bakal menyembunyikan{" "}
                 <strong className="text-ink font-semibold font-mono">
-                  {selectedCount} akun pelaku spam
+                  {selectedCount} akun
                 </strong>{" "}
-                dari channel Anda sehingga komentar mereka berikutnya tidak lagi terlihat publik.
+                dari channel kamu supaya komentar mereka gak muncul lagi di publik.
               </>
             )}
           </DialogDescription>
         </DialogHeader>
 
-        <div className="p-3 rounded bg-parchment border border-stone/40 text-[11px] font-mono text-ash leading-relaxed">
-          Tindakan ini langsung diteruskan ke server YouTube Studio dan tidak dapat dibatalkan.
+        <div className="p-4 rounded bg-parchment border border-stone/50 text-sm font-mono text-driftwood leading-relaxed">
+          Aksi ini langsung diteruskan ke YouTube Studio dan gak bisa dibatalin.
         </div>
 
-        <DialogFooter className="flex items-center justify-end gap-2.5 pt-2">
+        <DialogFooter className="flex items-center justify-end gap-3 pt-2">
           <Button
             variant="ghost"
-            size="sm"
+            size="default"
             onClick={onClose}
             disabled={isProcessing}
-            className="text-xs text-driftwood hover:text-ink h-8 px-3 rounded"
+            className="text-base text-driftwood hover:text-ink h-11 px-5 rounded cursor-pointer"
           >
             Batal
           </Button>
           <Button
-            size="sm"
+            size="default"
             onClick={onConfirm}
             disabled={isProcessing}
-            className="text-xs bg-crimson text-white hover:bg-crimson/90 h-8 px-4 rounded font-medium"
+            className="text-base bg-crimson text-white hover:bg-crimson/90 h-11 px-6 rounded font-medium active:scale-[0.98] transition-all cursor-pointer"
           >
             {isProcessing ? (
               <>
-                <ArrowsClockwise size={13} className="animate-spin" data-icon="inline-start" />
+                <ArrowsClockwise size={17} className="animate-spin" data-icon="inline-start" />
                 Memproses...
               </>
+            ) : isDelete ? (
+              "Hapus Permanen"
             ) : (
-              isDelete ? "Hapus Permanen" : "Sembunyikan Pengguna"
+              "Sembunyikan Akun"
             )}
           </Button>
         </DialogFooter>

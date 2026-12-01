@@ -1,199 +1,130 @@
 "use client";
 
-import { Sparkle, Cpu, ShieldCheck, LockKey } from "@phosphor-icons/react";
-import { Badge } from "@/components/ui/badge";
+import { Sparkle, Cpu, ShieldCheck, LockKey, ArrowRight } from "@phosphor-icons/react";
 import { Card } from "@/components/ui/card";
 
 export function FeaturesBento() {
   return (
-    <section id="features" className="w-full py-10 sm:py-16">
-      <div className="max-w-[1300px] mx-auto px-4 sm:px-6 flex flex-col gap-8 sm:gap-10">
-        <div className="flex flex-col gap-3 max-w-[720px]">
-          <Badge
-            variant="outline"
-            className="w-fit border-stone/60 text-xs sm:text-sm font-sans text-driftwood py-1 px-3.5 bg-bone rounded"
-          >
-            Fitur utama
-          </Badge>
-
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-normal tracking-tight text-ink leading-tight">
-            Pemeriksaan komentar otomatis untuk channel YouTube.
+    <section id="features" className="w-full py-16 sm:py-24 scroll-mt-16">
+      <div className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10 sm:gap-14">
+        <div className="flex flex-col gap-4 max-w-[780px]">
+          <h2 className="text-4xl sm:text-5xl lg:text-[56px] font-normal tracking-[-0.025em] text-ink leading-[1.08]">
+            Biar kolom komentar tetap rapi.
           </h2>
-
-          <p className="text-sm sm:text-base text-driftwood leading-relaxed max-w-[62ch]">
-            Mendeteksi promosi judi online yang terselubung dan membantu kreator membersihkan komentar secara terpusat.
+          <p className="text-lg sm:text-xl text-driftwood leading-relaxed max-w-[54ch]">
+            Bantu kreator nyaring bot promosi judi yang sering lolos dari filter biasa.
           </p>
         </div>
 
-        {/* Asymmetrical Bento Grid with Abstract Geometric Graphics */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {/* Card 1: Wide 2-Column Asymmetric Tile - Neural Stream */}
-          <Card className="md:col-span-2 bg-bone border border-stone/50 p-6 sm:p-8 flex flex-col md:flex-row justify-between gap-6 shadow-xs overflow-hidden relative group">
-            <div className="flex flex-col justify-between gap-6 flex-1 z-10">
-              <div className="flex items-center gap-2.5">
-                <div className="size-8 rounded bg-parchment border border-stone/50 flex items-center justify-center text-ink shrink-0">
-                  <Sparkle size={17} className="text-ember" weight="fill" />
+        {/* Asymmetric 12-column Bento Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+          {/* Tile 1 (7 cols): Dual-Engine Classification */}
+          <Card className="lg:col-span-7 bg-bone border border-stone/60 p-7 sm:p-10 rounded flex flex-col justify-between gap-8 shadow-xs">
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="size-10 rounded bg-parchment border border-stone/50 flex items-center justify-center text-ember shrink-0">
+                  <Sparkle size={20} weight="fill" />
                 </div>
-                <span className="text-xs sm:text-sm font-sans text-driftwood">
-                  Klasifikasi teks otomatis
+                <span className="text-base font-medium text-driftwood">
+                  Deteksi otomatis
                 </span>
               </div>
-
-              <div className="flex flex-col gap-2 max-w-[48ch]">
-                <h3 className="text-xl sm:text-2xl font-medium text-ink">
-                  Pemisahan Komentar Dua Kategori
-                </h3>
-                <p className="text-sm text-driftwood leading-relaxed">
-                  Memisahkan komentar penonton asli dari bot promosi judi berdasarkan evaluasi pola kalimat dan kosakata secara otomatis.
-                </p>
-              </div>
+              <span className="font-mono text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-ink">
+                1.4 ms
+              </span>
             </div>
 
-            {/* Geometric Vector Graphic: Abstract Stream Lattice */}
-            <div className="w-full md:w-[220px] h-[150px] md:h-auto rounded bg-parchment border border-stone/40 flex items-center justify-center p-3 relative overflow-hidden shrink-0">
-              <svg className="w-full h-full" viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-                {/* Background Grid Dots */}
-                <pattern id="dot-grid-1" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
-                  <circle cx="2" cy="2" r="0.75" className="fill-stone/50" />
-                </pattern>
-                <rect width="200" height="140" fill="url(#dot-grid-1)" />
-
-                {/* Flow Lines */}
-                <path d="M10 30C60 30 70 70 120 70C150 70 170 45 190 45" className="stroke-stone/60" strokeWidth="1.5" />
-                <path d="M10 70C50 70 80 70 120 70C160 70 170 95 190 95" className="stroke-stone/40" strokeWidth="1.5" strokeDasharray="3 3" />
-                <path d="M10 110C60 110 70 70 120 70C160 70 170 95 190 95" className="stroke-stone/60" strokeWidth="1.5" />
-
-                {/* Central Focus Node */}
-                <circle cx="120" cy="70" r="14" className="fill-bone stroke-stone" strokeWidth="1.5" />
-                <circle cx="120" cy="70" r="5" className="fill-ember" />
-
-                {/* Output Targets */}
-                <circle cx="190" cy="45" r="4" className="fill-forest" />
-                <circle cx="190" cy="95" r="4" className="fill-crimson" />
-              </svg>
+            <div className="flex flex-col gap-3 max-w-[52ch]">
+              <h3 className="text-2xl sm:text-3xl font-normal tracking-[-0.015em] text-ink leading-snug">
+                Pisahin spam dari komentar penonton
+              </h3>
+              <p className="text-base sm:text-lg text-driftwood leading-relaxed">
+                Menyaring komentar promosi judi pakai Linear SVM + TF-IDF yang ringan, cepat, dan siap jalan tanpa server GPU.
+              </p>
             </div>
           </Card>
 
-          {/* Card 2: 1-Column Square Tile - Decoding Matrix */}
-          <Card className="bg-bone border border-stone/50 p-6 sm:p-8 flex flex-col justify-between gap-6 shadow-xs overflow-hidden group">
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center gap-2.5">
-                <div className="size-8 rounded bg-parchment border border-stone/50 flex items-center justify-center text-ink shrink-0">
-                  <Cpu size={17} />
-                </div>
-                <span className="text-xs sm:text-sm font-sans text-driftwood">
-                  Normalisasi teks
-                </span>
+          {/* Tile 2 (5 cols): Anti-Leetspeak Normalization */}
+          <Card className="lg:col-span-5 bg-linen/75 border border-stone/60 p-7 sm:p-10 rounded flex flex-col justify-between gap-8 shadow-xs">
+            <div className="flex items-center gap-3">
+              <div className="size-10 rounded bg-parchment border border-stone/50 flex items-center justify-center text-ink shrink-0">
+                <Cpu size={20} />
               </div>
-
-              <div className="flex flex-col gap-2">
-                <h3 className="text-lg sm:text-xl font-medium text-ink">
-                  Pemulihan Ejaan Leetspeak
-                </h3>
-                <p className="text-sm text-driftwood leading-relaxed">
-                  Mengubah manipulasi angka, simbol, karakter spasi, dan huruf mirip kembali ke bentuk kata dasar.
-                </p>
-              </div>
+              <span className="text-base font-medium text-driftwood">
+                Rapihin teks
+              </span>
             </div>
 
-            {/* Geometric Vector Graphic: Abstract Matrix Glyph */}
-            <div className="w-full h-[120px] rounded bg-parchment border border-stone/40 flex items-center justify-center p-3 relative overflow-hidden">
-              <svg className="w-full h-full" viewBox="0 0 160 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                {/* Obfuscated to Plain Graphic */}
-                <g className="stroke-stone" strokeWidth="1.2">
-                  {/* Left Facet: Camouflage Grid */}
-                  <rect x="25" y="25" width="40" height="50" rx="3" className="fill-bone/80 stroke-stone" />
-                  <path d="M35 42L45 58M45 42L35 58" className="stroke-crimson" strokeWidth="1.5" />
-                  <circle cx="55" cy="50" r="3" className="fill-stone/50" />
+            <div className="rounded bg-parchment border border-stone/50 px-5 py-4 flex flex-wrap items-center gap-3 font-mono text-base sm:text-lg">
+              <span className="text-crimson line-through decoration-crimson/60">
+                𝐇 0 𝐊 I 7 7 7
+              </span>
+              <ArrowRight size={18} className="text-ember shrink-0" />
+              <span className="text-forest font-medium">hoki777</span>
+            </div>
 
-                  {/* Transition Arrow */}
-                  <path d="M75 50H88M88 50L84 46M88 50L84 54" className="stroke-ember" strokeWidth="1.5" strokeLinecap="round" />
-
-                  {/* Right Facet: Restored Glyph */}
-                  <rect x="98" y="25" width="40" height="50" rx="3" className="fill-bone/80 stroke-stone" />
-                  <path d="M110 60V40L122 52M122 40L110 52V60" className="stroke-forest" strokeWidth="1.5" strokeLinecap="round" />
-                </g>
-              </svg>
+            <div className="flex flex-col gap-2.5">
+              <h3 className="text-2xl sm:text-3xl font-normal tracking-[-0.015em] text-ink leading-snug">
+                Baca ejaan alay dan simbol
+              </h3>
+              <p className="text-base sm:text-lg text-driftwood leading-relaxed">
+                Angka pengganti huruf, font aneh, sampai spasi tersembunyi diubah balik jadi teks normal.
+              </p>
             </div>
           </Card>
 
-          {/* Card 3: 1-Column Square Tile - Moderation Shield */}
-          <Card className="bg-bone border border-stone/50 p-6 sm:p-8 flex flex-col justify-between gap-6 shadow-xs overflow-hidden group">
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center gap-2.5">
-                <div className="size-8 rounded bg-parchment border border-stone/50 flex items-center justify-center text-ink shrink-0">
-                  <ShieldCheck size={17} />
+          {/* Tile 3 (5 cols): Bulk Moderation Actions */}
+          <Card className="lg:col-span-5 bg-linen/75 border border-stone/60 p-7 sm:p-10 rounded flex flex-col justify-between gap-8 shadow-xs">
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="size-10 rounded bg-parchment border border-stone/50 flex items-center justify-center text-ink shrink-0">
+                  <ShieldCheck size={20} />
                 </div>
-                <span className="text-xs sm:text-sm font-sans text-driftwood">
-                  Aksi moderasi
+                <span className="text-base font-medium text-driftwood">
+                  Aksi cepat
                 </span>
               </div>
-
-              <div className="flex flex-col gap-2">
-                <h3 className="text-lg sm:text-xl font-medium text-ink">
-                  Hapus Komentar atau Blokir Akun
-                </h3>
-                <p className="text-sm text-driftwood leading-relaxed">
-                  Pilih komentar berisiko di karantina, lalu hapus atau sembunyikan akun bot lewat YouTube Data API.
-                </p>
-              </div>
+              <span className="font-mono text-3xl sm:text-4xl font-normal tracking-tight text-ink">
+                1-klik
+              </span>
             </div>
 
-            {/* Geometric Vector Graphic: Precision Shield Planes */}
-            <div className="w-full h-[120px] rounded bg-parchment border border-stone/40 flex items-center justify-center p-3 relative overflow-hidden">
-              <svg className="w-full h-full" viewBox="0 0 160 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                {/* Isometric Shield Planes */}
-                <g className="stroke-stone" strokeWidth="1.2">
-                  <path d="M80 18L50 32V56C50 72 65 84 80 88C95 84 110 72 110 56V32L80 18Z" className="fill-bone/90 stroke-stone" />
-                  <path d="M80 25L58 36V54C58 67 70 76 80 80C90 76 102 67 102 54V36L80 25Z" className="stroke-stone/50" strokeDasharray="3 3" />
-                  <circle cx="80" cy="52" r="5" className="fill-forest" />
-                </g>
-              </svg>
+            <div className="flex flex-col gap-2.5">
+              <h3 className="text-2xl sm:text-3xl font-normal tracking-[-0.015em] text-ink leading-snug">
+                Hapus atau blokir langsung
+              </h3>
+              <p className="text-base sm:text-lg text-driftwood leading-relaxed">
+                Centang komentar yang mencurigakan di daftar karantina, lalu hapus barengan lewat YouTube API.
+              </p>
             </div>
           </Card>
 
-          {/* Card 4: Wide 2-Column Asymmetric Tile - Zero Retention Vault */}
-          <Card id="privacy" className="md:col-span-2 bg-bone border border-stone/50 p-6 sm:p-8 flex flex-col md:flex-row justify-between gap-6 shadow-xs overflow-hidden relative group scroll-mt-16">
-            <div className="flex flex-col justify-between gap-6 flex-1 z-10">
-              <div className="flex items-center gap-2.5">
-                <div className="size-8 rounded bg-parchment border border-stone/50 flex items-center justify-center text-ink shrink-0">
-                  <LockKey size={17} className="text-forest" />
+          {/* Tile 4 (7 cols): Zero Data Retention */}
+          <Card
+            id="privacy"
+            className="lg:col-span-7 bg-bone border border-stone/60 p-7 sm:p-10 rounded flex flex-col justify-between gap-8 shadow-xs scroll-mt-20"
+          >
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="size-10 rounded bg-parchment border border-stone/50 flex items-center justify-center text-forest shrink-0">
+                  <LockKey size={20} />
                 </div>
-                <span className="text-xs sm:text-sm font-sans text-forest font-medium">
-                  Kebijakan privasi
+                <span className="text-base font-medium text-forest">
+                  Privasi aman
                 </span>
               </div>
-
-              <div className="flex flex-col gap-2 max-w-[48ch]">
-                <h3 className="text-xl sm:text-2xl font-medium text-ink">
-                  Komentar Aman Tidak Disimpan
-                </h3>
-                <p className="text-sm text-driftwood leading-relaxed">
-                  Teks komentar hanya diproses di memori server selama inspeksi berjalan. Komentar penonton yang bersih tidak pernah disimpan ke database.
-                </p>
-              </div>
+              <span className="font-mono text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-ink">
+                0 byte
+              </span>
             </div>
 
-            {/* Geometric Vector Graphic: Ephemeral Memory Safe */}
-            <div className="w-full md:w-[220px] h-[150px] md:h-auto rounded bg-parchment border border-stone/40 flex items-center justify-center p-3 relative overflow-hidden shrink-0">
-              <svg className="w-full h-full" viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-                {/* Isometric Cube / Vault */}
-                <g className="stroke-stone" strokeWidth="1.2">
-                  {/* Top Face */}
-                  <polygon points="100,35 140,55 100,75 60,55" className="fill-bone" />
-                  {/* Left Face */}
-                  <polygon points="60,55 100,75 100,115 60,95" className="fill-bone/70" />
-                  {/* Right Face */}
-                  <polygon points="100,75 140,55 140,95 100,115" className="fill-bone/50" />
-
-                  {/* Concentric Ephemeral Fade Rings */}
-                  <ellipse cx="100" cy="55" rx="55" ry="25" className="stroke-stone/30" strokeDasharray="4 4" />
-                  <ellipse cx="100" cy="55" rx="75" ry="35" className="stroke-stone/20" strokeDasharray="6 6" />
-
-                  {/* Center Keyhole Core */}
-                  <circle cx="100" cy="62" r="3" className="fill-forest" />
-                </g>
-              </svg>
+            <div className="flex flex-col gap-3 max-w-[54ch]">
+              <h3 className="text-2xl sm:text-3xl font-normal tracking-[-0.015em] text-ink leading-snug">
+                Komentar penonton gak disimpan
+              </h3>
+              <p className="text-base sm:text-lg text-driftwood leading-relaxed">
+                Teks komentar cuma diproses sementara di memori pas lagi dicek, gak pernah masuk database.
+              </p>
             </div>
           </Card>
         </div>

@@ -28,90 +28,93 @@ export interface VideoItem {
 }
 
 export const MOCK_CHANNEL: ChannelProfile = {
-  id: "UC_devstory_sample",
-  name: "DevStory Indonesia",
-  handle: "@devstory.id",
-  avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80",
-  subscribers: "142K subscribers",
-  totalVideos: 38,
-};
-
-export const MOCK_STATS: ChannelStats = {
-  totalScannedVideos: 18,
-  totalCommentsScanned: 3416,
-  totalSpamDetected: 642,
-  cleanRatePct: 94.8,
-  lastScanAt: "12 menit lalu",
+  id: "UC_rakapratama_id",
+  name: "Raka Pratama",
+  handle: "@rakapratama",
+  avatarUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&auto=format&fit=crop&q=80",
+  subscribers: "84,2 rb subscriber",
+  totalVideos: 64,
 };
 
 export const MOCK_VIDEOS: VideoItem[] = [
   {
-    id: "v1_nextjs_tutorial",
-    title: "Tutorial Lengkap Next.js 16 App Router untuk Pemula Sampai Mahir",
-    thumbnailUrl: "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?w=640&auto=format&fit=crop&q=80",
+    id: "v1_review_hp_3jutaan",
+    title: "Review Jujur HP 3 Jutaan Setelah Dipakai 30 Hari, Worth It Gak?",
+    thumbnailUrl: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=640&auto=format&fit=crop&q=80",
     publishedAt: "2 hari lalu",
-    totalComments: 342,
-    flaggedSpamCount: 48,
+    totalComments: 318,
+    flaggedSpamCount: 27,
     status: "needs_review",
-    viewCount: "14.2K views",
-    duration: "24:18",
+    viewCount: "42,8 rb ditonton",
+    duration: "18:24",
   },
   {
-    id: "v2_fastapi_guide",
-    title: "Membangun REST API Cepat dengan FastAPI dan PyTorch Inference",
-    thumbnailUrl: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=640&auto=format&fit=crop&q=80",
+    id: "v2_podcast_finansial",
+    title: "Ngobrol Santai: Kenapa Banyak Anak Muda Susah Nabung Sekarang?",
+    thumbnailUrl: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=640&auto=format&fit=crop&q=80",
     publishedAt: "5 hari lalu",
-    totalComments: 189,
-    flaggedSpamCount: 19,
+    totalComments: 645,
+    flaggedSpamCount: 54,
     status: "needs_review",
-    viewCount: "8.9K views",
-    duration: "18:45",
+    viewCount: "112 rb ditonton",
+    duration: "46:12",
   },
   {
-    id: "v3_cursor_workflow",
-    title: "Setup Workflow Coding Cepat dengan Cursor IDE dan Terminal Modern",
-    thumbnailUrl: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=640&auto=format&fit=crop&q=80",
+    id: "v3_setup_meja_kos",
+    title: "Bongkar Setup Meja Kerja Minimalis Budget Anak Kos",
+    thumbnailUrl: "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=640&auto=format&fit=crop&q=80",
     publishedAt: "1 minggu lalu",
-    totalComments: 412,
+    totalComments: 184,
     flaggedSpamCount: 0,
     status: "clean",
-    viewCount: "22.1K views",
-    duration: "15:10",
+    viewCount: "29,4 rb ditonton",
+    duration: "14:05",
   },
   {
-    id: "v4_database_indexing",
-    title: "Optimasi Query Database PostgreSQL dari Lambat Jadi Sub-Milidetik",
-    thumbnailUrl: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=640&auto=format&fit=crop&q=80",
+    id: "v4_tes_kamera_malam",
+    title: "Ngetes Kamera Malam di Kota Tua Jakarta, Hasilnya Bikin Kaget",
+    thumbnailUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=640&auto=format&fit=crop&q=80",
     publishedAt: "2 minggu lalu",
-    totalComments: 278,
-    flaggedSpamCount: 14,
+    totalComments: 276,
+    flaggedSpamCount: 12,
     status: "needs_review",
-    viewCount: "11.4K views",
-    duration: "21:30",
+    viewCount: "61,3 rb ditonton",
+    duration: "16:40",
   },
   {
-    id: "v5_docker_production",
-    title: "Deploy Aplikasi Fullstack ke Server Linux Menggunakan Docker Compose",
-    thumbnailUrl: "https://images.unsplash.com/photo-1605379399642-870262d3d051?w=640&auto=format&fit=crop&q=80",
+    id: "v5_kerja_remote_qa",
+    title: "Tanya Jawab Kerja Remote dan Cara Atur Waktu Biar Gak Burnout",
+    thumbnailUrl: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=640&auto=format&fit=crop&q=80",
     publishedAt: "3 minggu lalu",
-    totalComments: 165,
+    totalComments: 142,
     flaggedSpamCount: 0,
     status: "clean",
-    viewCount: "9.8K views",
-    duration: "30:05",
+    viewCount: "19,7 rb ditonton",
+    duration: "22:15",
   },
   {
-    id: "v6_auth_security",
-    title: "Implementasi OAuth 2.0 Google dan Session Token Tanpa Celah Keamanan",
-    thumbnailUrl: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=640&auto=format&fit=crop&q=80",
+    id: "v6_banding_tws",
+    title: "Bandingin TWS 200 Ribuan vs 1 Jutaan, Bedanya Jauh Banget?",
+    thumbnailUrl: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=640&auto=format&fit=crop&q=80",
     publishedAt: "1 bulan lalu",
-    totalComments: 512,
-    flaggedSpamCount: 61,
+    totalComments: 410,
+    flaggedSpamCount: 31,
     status: "needs_review",
-    viewCount: "27.5K views",
-    duration: "28:12",
+    viewCount: "88,5 rb ditonton",
+    duration: "19:50",
   },
 ];
+
+const totalCommentsScanned = MOCK_VIDEOS.reduce((sum, v) => sum + v.totalComments, 0);
+const totalSpamDetected = MOCK_VIDEOS.reduce((sum, v) => sum + v.flaggedSpamCount, 0);
+
+export const MOCK_STATS: ChannelStats = {
+  totalScannedVideos: MOCK_VIDEOS.length,
+  totalCommentsScanned,
+  totalSpamDetected,
+  cleanRatePct: Number((((totalCommentsScanned - totalSpamDetected) / totalCommentsScanned) * 100).toFixed(1)),
+  lastScanAt: "8 menit lalu",
+};
 
 export interface CommentRecord {
   id: string;
@@ -209,7 +212,6 @@ export const BASE_COMMENTS: CommentRecord[] = [
 
 export function getVideoComments(videoId: string): { video: VideoItem; comments: CommentRecord[] } {
   const video = MOCK_VIDEOS.find((v) => v.id === videoId) || MOCK_VIDEOS[0];
-  // If video is marked clean, return clean comments only
   if (video.status === "clean") {
     return {
       video,
